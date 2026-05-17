@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Fernanda ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --rose: #ff2d55;
+      --rose-soft: #ff6b8a;
+      --rose-glow: rgba(255, 45, 85, 0.35);
+      --gold: #f7c9d0;
+      --cream: #ffe4ec;
+      --bg-dark: #07020a;
+      --bg-mid: #120818;
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 100, 130, 0.18);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #heartsLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fheart {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: floatUp linear forwards;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 6px var(--rose));
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6) rotate(var(--rot));
+      }
+
+      10% {
+        opacity: 0.9;
+      }
+
+      90% {
+        opacity: 0.7;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-110vh) scale(1.1) rotate(calc(var(--rot) + 30deg));
+      }
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.9s ease;
+      will-change: opacity;
+    }
+
+    .scene.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scene.gone {
+      display: none;
+    }
+
+    #scene-intro {
+      background: transparent;
+    }
+
+    .intro-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 5vw, 3.2rem);
+      letter-spacing: 0.25em;
+      color: var(--cream);
+      text-align: center;
+      text-shadow: 0 0 40px var(--rose-glow), 0 0 80px var(--rose-glow);
+      opacity: 0;
+      margin-bottom: 3rem;
+      line-height: 1.5;
+    }
+
+    .enter-btn {
+      position: relative;
+      padding: 1.1rem 3.2rem;
+      background: transparent;
+      border: 1.5px solid var(--rose-soft);
+      border-radius: 60px;
+      color: var(--cream);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      opacity: 0;
+      overflow: hidden;
+      transition: color 0.4s, box-shadow 0.4s, transform 0.3s;
+      box-shadow: 0 0 20px var(--rose-glow), inset 0 0 20px rgba(255, 45, 85, 0.05);
+    }
+
+    .enter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 120%, rgba(255, 45, 85, 0.22), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .enter-btn:hover {
+      box-shadow: 0 0 45px var(--rose-glow), 0 0 80px rgba(255, 45, 85, 0.2);
+      transform: scale(1.04);
+      color: #fff;
+    }
+
+    .enter-btn:hover::before {
+      opacity: 1;
+    }
+
+    #scene-type {
+      background: radial-gradient(ellipse at 50% 60%, rgba(90, 10, 30, 0.55) 0%, transparent 70%);
+      padding: 2rem;
+    }
+
+    .type-wrap {
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .type-line {
+      font-size: clamp(1.5rem, 3.8vw, 2.6rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--cream);
+      text-shadow: 0 0 30px rgba(255, 100, 130, 0.5);
+      min-height: 2em;
+    }
+
+    .typed-cursor {
+      color: var(--rose);
+      font-size: 1.2em;
+    }
+
+    #scene-question {
+      background: transparent;
+      padding: 1.5rem;
+    }
+
+    .q-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      border-radius: 28px;
+      padding: clamp(2rem, 6vw, 4rem) clamp(2rem, 8vw, 5rem);
+      text-align: center;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 0 60px rgba(255, 45, 85, 0.12), 0 0 120px rgba(255, 45, 85, 0.06);
+      position: relative;
+      overflow: visible;
+    }
+
+    .q-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+      opacity: 0.7;
+    }
+
+    .q-main {
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      font-style: italic;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 0 25px rgba(255, 100, 130, 0.5);
+    }
+
+    .q-btns {
+      position: relative;
+      width: 100%;
+      min-height: 200px;
+    }
+
+    .btn-yes {
+      position: absolute;
+      top: 50%;
+      left: 30%;
+      transform: translate(-50%, -50%);
+      padding: 1rem 2.8rem;
+      background: linear-gradient(135deg, #ff2d55, #c0134a);
+      border: none;
+      border-radius: 50px;
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(255, 45, 85, 0.55), 0 4px 20px rgba(0, 0, 0, 0.4);
+      animation: pulse 2.2s ease-in-out infinite;
+      transition: box-shadow 0.25s;
+    }
+
+    .btn-yes:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow: 0 0 55px rgba(255, 45, 85, 0.8);
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 25px rgba(255, 45, 85, 0.5), 0 4px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 55px rgba(255, 45, 85, 0.85), 0 4px 30px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    .btn-no {
+      position: absolute;
+      top: 50%;
+      left: 70%;
+      transform: translate(-50%, -50%);
+      padding: 1rem 2.8rem;
+      background: var(--glass);
+      border: 1px solid rgba(255, 100, 130, 0.3);
+      border-radius: 50px;
+      color: rgba(255, 200, 210, 0.7);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    #scene-yes {
+      background: radial-gradient(ellipse at 50% 40%, rgba(120, 20, 50, 0.7) 0%, var(--bg-dark) 70%);
+    }
+
+    .yes-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 8vw, 5rem);
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 0 40px var(--rose), 0 0 100px var(--rose-glow);
+      letter-spacing: 0.12em;
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #scene-letter {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, #1a0520 50%, var(--bg-dark) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6rem 1.5rem;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    #scene-letter.gone {
+      display: none;
+    }
+
+    #scene-letter.hidden {
+      opacity: 0;
+    }
+
+    .letter-header {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      letter-spacing: 0.3em;
+      color: var(--rose-soft);
+      margin-bottom: 3.5rem;
+      text-align: center;
+      text-shadow: 0 0 30px var(--rose-glow);
+      opacity: 0;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 22px;
+      padding: clamp(1.8rem, 5vw, 3rem) clamp(1.8rem, 6vw, 3.5rem);
+      max-width: 720px;
+      width: 100%;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      box-shadow: 0 8px 50px rgba(255, 45, 85, 0.07);
+    }
+
+    .glass-card p {
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-style: italic;
+      color: rgba(255, 230, 235, 0.9);
+      line-height: 1.95;
+      font-weight: 300;
+    }
+
+    .quote-card {
+      border-left: 2px solid var(--rose);
+      background: rgba(255, 45, 85, 0.05);
+      padding: 1.2rem 2rem;
+      margin: 1.5rem 0;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .quote-card p {
+      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+      color: var(--rose-soft);
+      text-shadow: 0 0 15px rgba(255, 45, 85, 0.3);
+    }
+
+    #scene-ending {
+      background: var(--bg-dark);
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .ending-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 5vw, 3.2rem);
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 0 50px var(--rose), 0 0 120px var(--rose-glow);
+      letter-spacing: 0.15em;
+      line-height: 1.5;
+      opacity: 0;
+      max-width: 85vw;
+    }
+
+    #fadeOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 2.5s ease;
+    }
+
+    #scene-secret {
+      background: radial-gradient(ellipse at 50% 50%, rgba(60, 5, 80, 0.95) 0%, rgba(5, 0, 15, 0.98) 70%);
+    }
+
+    .secret-inner {
+      text-align: center;
+      max-width: 680px;
+      padding: 2.5rem 2rem;
+    }
+
+    .secret-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.8rem, 2vw, 1.1rem);
+      letter-spacing: 0.5em;
+      color: rgba(200, 150, 220, 0.7);
+      margin-bottom: 2rem;
+      opacity: 0;
+    }
+
+    .secret-msg {
+      font-size: clamp(1.4rem, 4vw, 2.3rem);
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.7;
+      text-shadow: 0 0 30px rgba(200, 100, 255, 0.4);
+      opacity: 0;
+      margin-bottom: 2.5rem;
+    }
+
+    .secret-close {
+      background: transparent;
+      border: 1px solid rgba(200, 150, 220, 0.4);
+      color: rgba(200, 150, 220, 0.7);
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      padding: 0.7rem 2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.3s;
+    }
+
+    .secret-close:hover {
+      border-color: rgba(200, 150, 220, 0.9);
+      color: #fff;
+    }
+
+    #secretTrigger {
+      position: fixed;
+      bottom: 3.5vh;
+      right: 3.5vw;
+      z-index: 50;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.6s;
+      animation: secretPulse 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(200, 100, 255, 0.7));
+      pointer-events: all;
+    }
+
+    #secretTrigger.visible {
+      opacity: 0.28;
+    }
+
+    #secretTrigger:hover {
+      opacity: 0.85 !important;
+    }
+
+    @keyframes secretPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.35);
+      }
+    }
+
+    .scroll-cta {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      color: rgba(255, 150, 170, 0.5);
+      margin-top: 3rem;
+      opacity: 0;
+      animation: ctaBlink 2.5s ease-in-out infinite;
+    }
+
+    @keyframes ctaBlink {
+
+      0%,
+      100% {
+        opacity: 0.3;
+      }
+
+      50% {
+        opacity: 0.75;
+      }
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose), transparent);
+      margin: 2rem auto;
+    }
+
+    #loadSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      transition: opacity 0.8s ease;
+    }
+
+    #loadSplash.fade {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .load-heart {
+      font-size: 2.8rem;
+      animation: loadBeat 0.9s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px var(--rose));
+    }
+
+    @keyframes loadBeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.25);
+      }
+    }
+
+    .load-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.4em;
+      color: rgba(255, 150, 170, 0.6);
+    }
+
+    .load-bar {
+      width: 180px;
+      height: 1px;
+      background: rgba(255, 45, 85, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .load-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--rose), var(--rose-soft));
+      width: 0%;
+      animation: loadFill 1.8s ease forwards;
+      box-shadow: 0 0 8px var(--rose);
+    }
+
+    @keyframes loadFill {
+      to {
+        width: 100%;
+      }
+    }
+
+    @media(max-width:480px) {
+      .q-card {
+        padding: 2rem 1.4rem;
+      }
+
+      .btn-yes,
+      .btn-no {
+        padding: 0.9rem 1.8rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loadSplash">
+    <div class="load-heart">❤️</div>
+    <div class="load-text">PREPARING SOMETHING SPECIAL</div>
+    <div class="load-bar">
+      <div class="load-bar-fill"></div>
+    </div>
+  </div>
+
+  <canvas id="starCanvas"></canvas>
+
+  <div id="heartsLayer"></div>
+
+  <canvas id="confettiCanvas" style="display:none"></canvas>
+
+  <div id="fadeOverlay"></div>
+
+  <div class="scene" id="scene-intro">
+    <h1 class="intro-title" id="introTitle">
+      A Message<br>Just for You
+    </h1>
+    <button class="enter-btn" id="enterBtn">Enter, Fernanda ❤️</button>
+  </div>
+
+  <div class="scene hidden gone" id="scene-type">
+    <div class="type-wrap">
+      <div class="type-line" id="typeLine1"></div>
+      <div class="type-line" id="typeLine2" style="margin-top:2rem; opacity:0;"></div>
+    </div>
+  </div>
+
+  <div class="scene hidden gone" id="scene-question">
+    <div class="q-card" id="qCard">
+      <div class="q-title">a question from the heart</div>
+      <div class="q-main">Fernanda… do you still love me? ❤️</div>
+      <div class="q-btns">
+        <button class="btn-yes" id="btnYes">Yes ❤️</button>
+        <button class="btn-no" id="btnNo">No 💔</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene hidden gone" id="scene-yes">
+    <div class="yes-text" id="yesText">I knew it, Fernanda ❤️</div>
+  </div>
+
+  <div class="scene hidden gone" id="scene-letter" style="position:relative; overflow-y:auto;">
+    <div class="letter-header" id="letterHeader">✦ For Fernanda, With Every Piece of Me ✦</div>
+
+    <div class="glass-card" id="lc1">
+      <p>Fernanda, I've written this a hundred times in my mind — lying awake at 3am, watching the ceiling, thinking
+        about how the universe somehow lined up in just the right way to bring you into my life. Of all the moments, all
+        the people, all the paths… it was you.</p>
+    </div>
+    <div class="glass-card quote-card" id="lc2">
+      <p>"You are the most beautiful thing that ever happened to me — not just your face, not just your voice, but the
+        way your presence makes the whole world feel softer."</p>
+    </div>
+    <div class="glass-card" id="lc3">
+      <p>There's a version of me before I knew you, and honestly, I feel sorry for him. He didn't know what it felt like
+        to smile at his phone at midnight just because your name appeared. He didn't know the weight that could be
+        lifted just by hearing you laugh. He didn't know you.</p>
+    </div>
+    <div class="glass-card" id="lc4">
+      <p>Every memory I have with you lives in me like a song I never get tired of. The way you look when you're
+        thinking. The way you say certain words. The quiet moments that meant everything without either of us saying a
+        single thing.</p>
+    </div>
+    <div class="glass-card quote-card" id="lc5">
+      <p>"Loving you is the most natural thing I've ever done. It never felt like a choice — it just felt like truth."
+      </p>
+    </div>
+    <div class="glass-card" id="lc6">
+      <p>If I could give you one thing, it wouldn't be flowers or stars or the moon — it would be the ability to see
+        yourself through my eyes, even just for a moment. Because what I see is extraordinary.</p>
+    </div>
+    <div class="glass-card" id="lc7">
+      <p>Fernanda, wherever this life takes us, whatever the days look like — know that there is always a corner of my
+        heart that belongs to you. That will never change. Not with time. Not with distance. Not with anything.</p>
+    </div>
+    <div class="glass-card quote-card" id="lc8">
+      <p>"You didn't just walk into my life, Fernanda. You became it."</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="enter-btn" id="continueBtn" style="opacity:0; margin-top:1rem; position:relative; z-index:20;">
+      Continue ✦
+    </button>
+  </div>
+
+  <div class="scene hidden gone" id="scene-ending">
+    <div class="ending-text" id="endText1">Fernanda,</div>
+    <div class="ending-text" id="endText2" style="font-size: clamp(1rem, 3vw, 1.8rem); color: var(--rose-soft);">I will
+      love you forever</div>
+    <div class="ending-text" id="endText3" style="font-size: clamp(2rem, 7vw, 4.5rem);">❤️</div>
+  </div>
+
+  <div class="scene hidden gone" id="scene-secret">
+    <div class="secret-inner">
+      <div class="secret-title" id="secretTitle">✦ you found it ✦</div>
+      <div class="secret-msg" id="secretMsg">
+        Fernanda… no matter what happens,<br>you will always have a special place<br>inside my heart ❤️
+      </div>
+      <button class="secret-close" id="secretClose">close this ✦</button>
+    </div>
+  </div>
+
+  <svg id="secretTrigger" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+      fill="rgba(180,80,255,0.9)" />
+  </svg>
+
+  <script>
+    const bgMusic = new Audio('music.mp3');
+    bgMusic.loop = true;
+    bgMusic.volume = 0;
+
+    function startMusic() {
+      bgMusic.play().catch(() => { });
+      let vol = 0;
+      const step = 0.01;
+      const interval = setInterval(() => {
+        vol = Math.min(vol + step, 0.6);
+        bgMusic.volume = vol;
+        if (vol >= 0.6) clearInterval(interval);
+      }, 80);
+    }
+
+    const canvas = document.getElementById('starCanvas');
+    const ctx2 = canvas.getContext('2d');
+    let W, H, stars = [], particles = [];
+    let brightness = 1;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function mkStar() {
+      return {
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.2,
+        a: Math.random(), da: (Math.random() - 0.5) * 0.008,
+        dx: (Math.random() - 0.5) * 0.12, dy: (Math.random() - 0.5) * 0.12
+      };
+    }
+
+    for (let i = 0; i < 220; i++) stars.push(mkStar());
+
+    function mkParticle() {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 0.5 + 0.1;
+      return {
+        x: Math.random() * W, y: Math.random() * H,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        r: Math.random() * 2 + 0.5,
+        a: Math.random(), da: (Math.random() - 0.5) * 0.012,
+        hue: Math.random() > 0.5 ? 350 : 320
+      };
+    }
+    for (let i = 0; i < 80; i++) particles.push(mkParticle());
+
+    function drawCanvas() {
+      ctx2.clearRect(0, 0, W, H);
+
+      stars.forEach(s => {
+        s.x += s.dx; s.y += s.dy;
+        s.a += s.da;
+        if (s.a < 0) s.da = Math.abs(s.da);
+        if (s.a > 1) s.da = -Math.abs(s.da);
+        if (s.x < 0) s.x = W; if (s.x > W) s.x = 0;
+        if (s.y < 0) s.y = H; if (s.y > H) s.y = 0;
+        ctx2.beginPath();
+        ctx2.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx2.fillStyle = `rgba(255,220,230,${s.a * brightness})`;
+        ctx2.shadowColor = 'rgba(255,150,180,0.8)';
+        ctx2.shadowBlur = 4;
+        ctx2.fill();
+      });
+
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        p.a += p.da;
+        if (p.a < 0) p.da = Math.abs(p.da);
+        if (p.a > 1) p.da = -Math.abs(p.da);
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx2.beginPath();
+        ctx2.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx2.fillStyle = `hsla(${p.hue},100%,75%,${p.a * 0.5 * brightness})`;
+        ctx2.shadowColor = `hsla(${p.hue},100%,70%,0.7)`;
+        ctx2.shadowBlur = 6;
+        ctx2.fill();
+      });
+
+      requestAnimationFrame(drawCanvas);
+    }
+    drawCanvas();
+
+    const heartsLayer = document.getElementById('heartsLayer');
+    const heartEmojis = ['❤️', '💕', '💗', '💓', '💞', '🌹', '✨'];
+    let heartInterval = null;
+
+    function spawnHeart() {
+      const el = document.createElement('div');
+      el.className = 'fheart';
+      el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      const dur = 7 + Math.random() * 8;
+      const rot = (Math.random() - 0.5) * 40 + 'deg';
+      el.style.cssText = `
+    left:${Math.random() * 100}%;
+    font-size:${1.1 + Math.random() * 1.4}rem;
+    animation-duration:${dur}s;
+    animation-delay:${Math.random() * 2}s;
+    --rot:${rot};
+  `;
+      heartsLayer.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 2) * 1000);
+    }
+
+    function startHearts(rate = 2800) {
+      if (heartInterval) clearInterval(heartInterval);
+      heartInterval = setInterval(spawnHeart, rate);
+      for (let i = 0; i < 3; i++) setTimeout(spawnHeart, i * 400);
+    }
+
+    const cCanvas = document.getElementById('confettiCanvas');
+    const cCtx = cCanvas.getContext('2d');
+    let confettiPieces = [], confettiActive = false;
+
+    function resizeConfetti() {
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+    }
+    resizeConfetti();
+    window.addEventListener('resize', resizeConfetti);
+
+    function launchConfetti() {
+      confettiActive = true;
+      cCanvas.style.display = 'block';
+      const colors = ['#ff2d55', '#ff6b8a', '#ffcdd8', '#ff9eb5', '#fff0f3', '#ff4d79', '#c0134a'];
+      for (let i = 0; i < 180; i++) {
+        confettiPieces.push({
+          x: Math.random() * cCanvas.width,
+          y: -20 - Math.random() * cCanvas.height * 0.3,
+          w: 8 + Math.random() * 10, h: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 5,
+          rot: Math.random() * 360, vr: (Math.random() - 0.5) * 6,
+          gravity: 0.06 + Math.random() * 0.06,
+          opacity: 1
+        });
+      }
+      animConfetti();
+    }
+
+    function animConfetti() {
+      if (!confettiActive) return;
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      let alive = false;
+      confettiPieces.forEach(p => {
+        p.vy += p.gravity; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        if (p.y < cCanvas.height + 20) alive = true;
+        if (p.y > cCanvas.height * 0.7) p.opacity -= 0.012;
+        if (p.opacity < 0) p.opacity = 0;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot * Math.PI / 180);
+        cCtx.globalAlpha = Math.max(0, p.opacity);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      if (alive) requestAnimationFrame(animConfetti);
+      else { confettiActive = false; cCanvas.style.display = 'none'; confettiPieces = []; }
+    }
+
+    function showScene(id, cb) {
+      const el = document.getElementById(id);
+      el.classList.remove('gone');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          el.classList.remove('hidden');
+          if (cb) setTimeout(cb, 950);
+        });
+      });
+    }
+
+    function hideScene(id, cb) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      setTimeout(() => { el.classList.add('gone'); if (cb) cb(); }, 950);
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('loadSplash');
+        splash.classList.add('fade');
+        setTimeout(() => {
+          splash.style.display = 'none';
+          initIntro();
+        }, 900);
+      }, 2100);
+    });
+
+    function initIntro() {
+      const title = document.getElementById('introTitle');
+      const btn = document.getElementById('enterBtn');
+      gsap.to(title, { opacity: 1, duration: 2.5, ease: 'power2.out', delay: 0.3 });
+      gsap.to(btn, { opacity: 1, duration: 2, ease: 'power2.out', delay: 1.5 });
+      startHearts(3500);
+    }
+
+    document.getElementById('enterBtn').addEventListener('click', () => {
+      startMusic();
+      startHearts(2200);
+
+      positionNoBtnRandom();
+
+      hideScene('scene-intro', () => {
+        goTypewriter();
+      });
+    });
+
+    function goTypewriter() {
+      showScene('scene-type', () => {
+        const t1 = new Typed('#typeLine1', {
+          strings: ["Fernanda… out of everyone in this world, you became my favorite person."],
+          typeSpeed: 48, backSpeed: 0, showCursor: true,
+          cursorChar: '|',
+          onComplete: () => {
+            setTimeout(() => {
+              gsap.to('#typeLine2', { opacity: 1, duration: 1.2, ease: 'power2.out' });
+              const t2 = new Typed('#typeLine2', {
+                strings: ["You are the most beautiful thing that ever happened to me. I dont know what you did to me or how, but im happy with it. I want to be with you forever."],
+                typeSpeed: 52, backSpeed: 0, showCursor: false,
+                onComplete: () => {
+                  setTimeout(() => {
+                    hideScene('scene-type', goQuestion);
+                  }, 2800);
+                }
+              });
+            }, 1200);
+          }
+        });
+      });
+    }
+
+    let noBtn, noBtnShown = false;
+
+    function goQuestion() {
+      showScene('scene-question', () => {
+        noBtn = document.getElementById('btnNo');
+        positionNoBtnRandom();
+        noBtn.style.display = 'block';
+        noBtnShown = true;
+        gsap.from('#qCard', { scale: 0.7, opacity: 0, duration: 1.1, ease: 'back.out(1.4)' });
+      });
+    }
+
+    function positionNoBtnRandom() {
+    }
+
+    function escapeNo() {
+      const noBtn = document.getElementById('btnNo');
+      const container = noBtn.parentElement;
+      const cw = container.offsetWidth;
+      const ch = container.offsetHeight;
+      const bw = noBtn.offsetWidth;
+      const bh = noBtn.offsetHeight;
+      const pad = 8;
+      const nx = pad + bw / 2 + Math.random() * (cw - bw - pad * 2);
+      const ny = pad + bh / 2 + Math.random() * (ch - bh - pad * 2);
+      gsap.to(noBtn, {
+        left: nx, top: ny,
+        duration: 0.32 + Math.random() * 0.2,
+        ease: 'back.out(2)'
+      });
+    }
+
+    document.getElementById('btnNo').addEventListener('mouseover', escapeNo);
+    document.getElementById('btnNo').addEventListener('touchstart', escapeNo, { passive: true });
+    document.getElementById('btnNo').addEventListener('click', escapeNo);
+
+    document.getElementById('btnYes').addEventListener('click', () => {
+      document.getElementById('btnNo').style.display = 'none';
+      noBtnShown = false;
+      brightness = 1.6;
+      startHearts(900);
+      launchConfetti();
+
+      hideScene('scene-question', () => {
+        showScene('scene-yes', () => {
+          gsap.to('#yesText', {
+            opacity: 1, scale: 1,
+            duration: 1.3, ease: 'elastic.out(1,0.5)',
+            onComplete: () => {
+              setTimeout(() => {
+                hideScene('scene-yes', goLetter);
+                brightness = 1.2;
+              }, 3200);
+            }
+          });
+        });
+      });
+    });
+
+    function goLetter() {
+      startHearts(1600);
+      const sl = document.getElementById('scene-letter');
+      sl.classList.remove('gone');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          sl.classList.remove('hidden');
+        });
+      });
+
+      setTimeout(() => {
+        gsap.to('#letterHeader', { opacity: 1, y: -10, duration: 1.4, ease: 'power2.out' });
+        ['lc1', 'lc2', 'lc3', 'lc4', 'lc5', 'lc6', 'lc7', 'lc8'].forEach((id, i) => {
+          gsap.to('#' + id, {
+            opacity: 1, y: 0, duration: 1.1,
+            ease: 'power2.out',
+            delay: 0.6 + i * 0.5
+          });
+        });
+        gsap.to('#continueBtn', { opacity: 1, duration: 1.2, delay: 5.5, ease: 'power2.out' });
+
+        setTimeout(() => {
+          document.getElementById('secretTrigger').classList.add('visible');
+        }, 4000);
+      }, 1000);
+    }
+
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      hideScene('scene-letter', goEnding);
+    });
+
+    function goEnding() {
+      brightness = 2;
+      startHearts(700);
+      showScene('scene-ending', () => {
+        gsap.to('#endText1', { opacity: 1, duration: 2, ease: 'power2.out', delay: 0.3 });
+        gsap.to('#endText2', { opacity: 1, duration: 2, ease: 'power2.out', delay: 1.5 });
+        gsap.to('#endText3', {
+          opacity: 1, duration: 1.5, ease: 'power2.out', delay: 3, scale: 1.3,
+          onComplete: () => {
+            setTimeout(() => {
+              const ov = document.getElementById('fadeOverlay');
+              ov.style.opacity = '1';
+              setTimeout(() => {
+                brightness = 0.7;
+                startHearts(3000);
+              }, 3000);
+            }, 4000);
+          }
+        });
+      });
+    }
+
+    let secretOpen = false;
+    let prevScene = null;
+
+    document.getElementById('secretTrigger').addEventListener('click', () => {
+      if (secretOpen) return;
+      secretOpen = true;
+
+      const scenes = ['scene-letter', 'scene-ending', 'scene-question', 'scene-yes'];
+      scenes.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.classList.contains('gone') && !el.classList.contains('hidden')) prevScene = id;
+      });
+
+      const ov = document.getElementById('fadeOverlay');
+      ov.style.transition = 'opacity 0.8s ease';
+      ov.style.opacity = '0.7';
+      setTimeout(() => {
+        showScene('scene-secret', () => {
+          ov.style.opacity = '0';
+          gsap.to('#secretTitle', { opacity: 1, y: -8, duration: 1.2, ease: 'power2.out', delay: 0.3 });
+          gsap.to('#secretMsg', { opacity: 1, y: 0, duration: 1.8, ease: 'power2.out', delay: 0.7 });
+          gsap.to('#secretClose', { opacity: 1, duration: 1, ease: 'power2.out', delay: 1.8 });
+        });
+      }, 800);
+    });
+
+    document.getElementById('secretClose').addEventListener('click', () => {
+      hideScene('scene-secret', () => {
+        secretOpen = false;
+        gsap.set(['#secretTitle', '#secretMsg', '#secretClose'], { opacity: 0 });
+        if (prevScene) {
+          const el = document.getElementById(prevScene);
+          el.classList.remove('gone', 'hidden');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !document.getElementById('scene-intro').classList.contains('gone')) {
+        document.getElementById('enterBtn').click();
+      }
+    });
+  </script>
+</body>
+
+</html>
